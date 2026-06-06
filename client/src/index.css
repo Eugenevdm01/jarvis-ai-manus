@@ -1,0 +1,365 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* ─── JARVIS DARK THEME ─────────────────────────────────────────── */
+:root {
+  --radius: 0.5rem;
+
+  /* Jarvis color palette */
+  --jarvis-cyan: #00d4ff;
+  --jarvis-blue: #0066ff;
+  --jarvis-deep-blue: #001a4d;
+  --jarvis-glow: rgba(0, 212, 255, 0.6);
+  --jarvis-glow-soft: rgba(0, 212, 255, 0.15);
+  --jarvis-panel: rgba(0, 20, 50, 0.85);
+  --jarvis-border: rgba(0, 212, 255, 0.3);
+}
+
+.dark {
+  --background: oklch(0.04 0.01 240);
+  --foreground: oklch(0.92 0.05 200);
+  --card: oklch(0.08 0.02 230);
+  --card-foreground: oklch(0.92 0.05 200);
+  --popover: oklch(0.08 0.02 230);
+  --popover-foreground: oklch(0.92 0.05 200);
+  --primary: oklch(0.72 0.18 200);
+  --primary-foreground: oklch(0.04 0.01 240);
+  --secondary: oklch(0.12 0.03 230);
+  --secondary-foreground: oklch(0.72 0.18 200);
+  --muted: oklch(0.12 0.02 230);
+  --muted-foreground: oklch(0.55 0.08 210);
+  --accent: oklch(0.15 0.04 230);
+  --accent-foreground: oklch(0.85 0.12 200);
+  --destructive: oklch(0.65 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.72 0.18 200 / 20%);
+  --input: oklch(0.72 0.18 200 / 15%);
+  --ring: oklch(0.72 0.18 200 / 60%);
+  --chart-1: oklch(0.72 0.18 200);
+  --chart-2: oklch(0.6 0.2 230);
+  --chart-3: oklch(0.5 0.22 260);
+  --chart-4: oklch(0.65 0.15 180);
+  --chart-5: oklch(0.55 0.18 210);
+  --sidebar: oklch(0.06 0.015 235);
+  --sidebar-foreground: oklch(0.72 0.18 200);
+  --sidebar-primary: oklch(0.72 0.18 200);
+  --sidebar-primary-foreground: oklch(0.04 0.01 240);
+  --sidebar-accent: oklch(0.12 0.03 230);
+  --sidebar-accent-foreground: oklch(0.72 0.18 200);
+  --sidebar-border: oklch(0.72 0.18 200 / 15%);
+  --sidebar-ring: oklch(0.72 0.18 200 / 50%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Exo 2', sans-serif;
+    overflow: hidden;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+}
+
+/* ─── JARVIS CUSTOM ANIMATIONS ──────────────────────────────────── */
+
+@keyframes jarvis-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.97); }
+}
+
+@keyframes jarvis-scan {
+  0% { transform: translateY(-100%); opacity: 0; }
+  10% { opacity: 0.4; }
+  90% { opacity: 0.4; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+@keyframes jarvis-ring-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes jarvis-ring-spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes jarvis-glow-pulse {
+  0%, 100% { box-shadow: 0 0 10px var(--jarvis-glow), 0 0 20px var(--jarvis-glow-soft); }
+  50% { box-shadow: 0 0 20px var(--jarvis-glow), 0 0 40px var(--jarvis-glow-soft), 0 0 60px rgba(0, 212, 255, 0.08); }
+}
+
+@keyframes jarvis-text-flicker {
+  0%, 95%, 100% { opacity: 1; }
+  96% { opacity: 0.8; }
+  97% { opacity: 1; }
+  98% { opacity: 0.7; }
+}
+
+@keyframes jarvis-boot {
+  0% { opacity: 0; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes mic-listening {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.7); }
+  70% { box-shadow: 0 0 0 12px rgba(0, 212, 255, 0); }
+}
+
+@keyframes typing-dot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes corner-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ─── JARVIS UTILITY CLASSES ────────────────────────────────────── */
+
+.jarvis-font {
+  font-family: 'Orbitron', monospace;
+}
+
+.jarvis-mono {
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.jarvis-glow-text {
+  color: var(--jarvis-cyan);
+  text-shadow: 0 0 8px var(--jarvis-glow), 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.jarvis-panel {
+  background: var(--jarvis-panel);
+  border: 1px solid var(--jarvis-border);
+  backdrop-filter: blur(12px);
+}
+
+.jarvis-border-glow {
+  border: 1px solid rgba(0, 212, 255, 0.4);
+  box-shadow: 0 0 8px rgba(0, 212, 255, 0.15), inset 0 0 8px rgba(0, 212, 255, 0.05);
+}
+
+.jarvis-animate-pulse {
+  animation: jarvis-pulse 3s ease-in-out infinite;
+}
+
+.jarvis-animate-glow {
+  animation: jarvis-glow-pulse 2.5s ease-in-out infinite;
+}
+
+.jarvis-animate-boot {
+  animation: jarvis-boot 0.8s ease-out forwards;
+}
+
+.jarvis-text-flicker {
+  animation: jarvis-text-flicker 8s infinite;
+}
+
+.mic-listening {
+  animation: mic-listening 1.2s ease-out infinite;
+}
+
+.typing-dot {
+  animation: typing-dot 1.4s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+.message-enter {
+  animation: fade-in-up 0.3s ease-out forwards;
+}
+
+/* Scrollbar styling */
+.jarvis-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.jarvis-scroll::-webkit-scrollbar-track {
+  background: rgba(0, 20, 50, 0.5);
+}
+.jarvis-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.4);
+  border-radius: 2px;
+}
+.jarvis-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.7);
+}
+
+.corner-blink {
+  animation: corner-blink 2s ease-in-out infinite;
+}
+
+/* ─── LISTENING STATE ANIMATIONS ────────────────────────────── */
+
+/* Sonar rings expanding outward from mic */
+@keyframes sonar-ring {
+  0%   { transform: scale(1);   opacity: 0.9; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+/* Mic button heartbeat when listening */
+@keyframes mic-heartbeat {
+  0%, 100% { transform: scale(1);    box-shadow: 0 0 0 0   rgba(0,255,136,0.8), 0 0 20px rgba(0,255,136,0.4); }
+  25%       { transform: scale(1.12); box-shadow: 0 0 0 8px rgba(0,255,136,0.3), 0 0 30px rgba(0,255,136,0.6); }
+  50%       { transform: scale(1);    box-shadow: 0 0 0 14px rgba(0,255,136,0),  0 0 20px rgba(0,255,136,0.4); }
+  75%       { transform: scale(1.06); box-shadow: 0 0 0 4px rgba(0,255,136,0.4), 0 0 25px rgba(0,255,136,0.5); }
+}
+
+/* Audio level bar bounce */
+@keyframes audio-bar {
+  0%, 100% { transform: scaleY(0.2); }
+  50%       { transform: scaleY(1);   }
+}
+
+/* Listening banner slide-in */
+@keyframes listening-banner-in {
+  from { opacity: 0; transform: translateY(-12px) scaleX(0.85); }
+  to   { opacity: 1; transform: translateY(0)     scaleX(1); }
+}
+
+/* Outer overlay pulse */
+@keyframes listening-overlay {
+  0%, 100% { opacity: 0.03; }
+  50%       { opacity: 0.07; }
+}
+
+/* Dot blink for LISTENING label */
+@keyframes listening-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.2; transform: scale(0.7); }
+}
+
+/* Utility classes */
+.sonar-ring {
+  animation: sonar-ring 1.6s ease-out infinite;
+}
+.sonar-ring-2 {
+  animation: sonar-ring 1.6s ease-out 0.5s infinite;
+}
+.sonar-ring-3 {
+  animation: sonar-ring 1.6s ease-out 1.0s infinite;
+}
+
+.mic-heartbeat {
+  animation: mic-heartbeat 1.2s ease-in-out infinite;
+}
+
+.listening-banner {
+  animation: listening-banner-in 0.25s ease-out forwards;
+}
+
+.listening-overlay {
+  animation: listening-overlay 1.8s ease-in-out infinite;
+}
+
+.listening-dot {
+  animation: listening-dot 0.8s ease-in-out infinite;
+}
+
+.audio-bar {
+  animation: audio-bar 0.6s ease-in-out infinite;
+  transform-origin: bottom;
+}
+.audio-bar:nth-child(1)  { animation-delay: 0.00s; }
+.audio-bar:nth-child(2)  { animation-delay: 0.08s; }
+.audio-bar:nth-child(3)  { animation-delay: 0.16s; }
+.audio-bar:nth-child(4)  { animation-delay: 0.24s; }
+.audio-bar:nth-child(5)  { animation-delay: 0.32s; }
+.audio-bar:nth-child(6)  { animation-delay: 0.24s; }
+.audio-bar:nth-child(7)  { animation-delay: 0.16s; }
+.audio-bar:nth-child(8)  { animation-delay: 0.08s; }
+.audio-bar:nth-child(9)  { animation-delay: 0.00s; }
+.audio-bar:nth-child(10) { animation-delay: 0.08s; }
+.audio-bar:nth-child(11) { animation-delay: 0.16s; }
+.audio-bar:nth-child(12) { animation-delay: 0.24s; }
